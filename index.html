@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071521" />
+    <title>Voo Livre — controle por movimento</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Voo Livre, início">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>VOO<span class="brand-light">LIVRE</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> SIMULADOR DE VOO · MPU6050</div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">CONTROLE SEU PRÓPRIO VOO</p>
+          <h1>O céu é seu.</h1>
+          <p class="intro-copy">Incline o sensor para pilotar e desvie das nuvens de tempestade.</p>
+        </div>
+        <div class="best-score" aria-label="Maior pontuação">
+          <span>RECORDE</span>
+          <strong id="best-score">0000</strong>
+        </div>
+      </section>
+
+      <section class="cockpit">
+        <aside class="control-panel">
+          <div class="panel-heading">
+            <div class="section-icon" aria-hidden="true">⌁</div>
+            <div>
+              <p class="eyebrow">PAINEL DE CONTROLE</p>
+              <h2>Seu controle</h2>
+            </div>
+          </div>
+
+          <div class="connection-card">
+            <div class="connection-topline">
+              <span class="status-indicator" id="status-indicator"></span>
+              <span class="status-label" id="status-label">Desconectado</span>
+              <span class="serial-tag">SERIAL</span>
+            </div>
+            <p class="connection-copy" id="connection-copy">Conecte o ESP pela USB para começar.</p>
+            <button class="button button-connect" id="connect-button" type="button">
+              <span aria-hidden="true">⌁</span> Conectar ESP
+            </button>
+          </div>
+
+          <div class="instrument-card">
+            <div class="instrument-heading">
+              <span>INCLINAÇÃO</span>
+              <span class="instrument-live" id="telemetry-label">AGUARDANDO</span>
+            </div>
+            <div class="attitude-indicator" id="attitude-indicator" aria-label="Indicador de inclinação">
+              <div class="attitude-crosshair"></div>
+              <div class="attitude-dot" id="attitude-dot"></div>
+              <span class="axis-label axis-left">◀</span>
+              <span class="axis-label axis-right">▶</span>
+              <span class="axis-label axis-up">▲</span>
+              <span class="axis-label axis-down">▼</span>
+            </div>
+            <div class="tilt-readouts">
+              <div><span>ROLAGEM</span><strong id="roll-value">0°</strong></div>
+              <div><span>ARFAGEM</span><strong id="pitch-value">0°</strong></div>
+            </div>
+          </div>
+
+          <button class="button button-calibrate" id="calibrate-button" type="button">◎ Calibrar posição neutra</button>
+
+          <div class="howto">
+            <p class="eyebrow">COMO PILOTAR</p>
+            <div class="howto-row"><span class="key-icon">↔</span><span>Incline para os lados para virar</span></div>
+            <div class="howto-row"><span class="key-icon">↕</span><span>Incline para frente ou para trás para subir e descer</span></div>
+            <div class="keyboard-hint">Também funciona com as setas do teclado.</div>
+          </div>
+        </aside>
+
+        <section class="flight-panel" aria-label="Jogo Voo Livre">
+          <div class="flight-toolbar">
+            <div class="flight-label"><span class="flight-icon">✈</span> ÁREA DE VOO</div>
+            <div class="flight-stats">
+              <div><span>DISTÂNCIA</span><strong id="score">0000</strong></div>
+              <div><span>VELOCIDADE</span><strong id="speed">0 <small>km/h</small></strong></div>
+              <button class="icon-button" id="reset-button" type="button" aria-label="Reiniciar voo" title="Reiniciar voo">↻</button>
+            </div>
+          </div>
+          <div class="game-frame">
+            <canvas id="game-canvas" aria-label="Jogo de avião: desvie das nuvens escuras"></canvas>
+            <div class="game-overlay" id="game-overlay">
+              <div class="overlay-card">
+                <div class="overlay-plane" aria-hidden="true">✈</div>
+                <p class="eyebrow" id="overlay-eyebrow">PRONTO PARA DECOLAR?</p>
+                <h2 id="overlay-title">Vamos voar.</h2>
+                <p id="overlay-copy">Conecte o ESP ou use as setas do teclado. Desvie das nuvens escuras e vá o mais longe que puder.</p>
+                <button class="button button-start" id="start-button" type="button">Iniciar voo <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <div class="corner-coordinate">ALT <span id="altitude-readout">1200</span> m</div>
+            <div class="frame-scanline" aria-hidden="true"></div>
+          </div>
+          <div class="flight-footer">
+            <span><span class="footer-dot"></span> CÉU LIMPO À FRENTE</span>
+            <span>DESVIE DAS NUVENS DE TEMPESTADE</span>
+          </div>
+        </section>
+      </section>
+      <footer class="page-footer">VOO LIVRE <span>·</span> UMA EXPERIÊNCIA DE CONTROLE POR MOVIMENTO</footer>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>
